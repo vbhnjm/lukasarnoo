@@ -59,7 +59,7 @@
 
     header {
       text-align: center;
-      padding: 24px 0 36px;
+      padding: 20px 0 32px;
     }
 
     .badge {
@@ -93,6 +93,14 @@
       color: var(--text-muted);
       margin: 10px 0 16px;
       opacity: 0.8;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
 
     .grid {
@@ -146,7 +154,7 @@
 
     .info-list {
       list-style: none;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .info-list li {
@@ -219,6 +227,90 @@
       min-height: 22px;
     }
 
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--ghost-bg);
+      padding: 18px;
+      border-radius: 16px;
+      margin: 16px 0 24px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .photo-card {
+      background: var(--ghost-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .guestbook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-item {
+      background: var(--ghost-bg);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .note-author {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .note-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .game-area {
       background: var(--ghost-bg);
       border-radius: 16px;
@@ -261,6 +353,14 @@
       <button class="ghost" onclick="toggleDark()">🌙 / ☀️ Tema Değiştir</button>
     </header>
 
+    <nav class="nav-bar">
+      <button id="nav-home" class="primary" onclick="goPage('home')">🏠 Ana Sayfa</button>
+      <button id="nav-gallery" class="ghost" onclick="goPage('gallery')">📸 Anı Galerisi</button>
+      <button id="nav-guestbook" class="ghost" onclick="goPage('guestbook')">✍️ Ziyaretçi Defteri</button>
+      <button id="nav-games" class="ghost" onclick="goPage('games')">🎮 Mini Oyunlar</button>
+      <button id="nav-about" class="ghost" onclick="goPage('about')">📖 Hakkında</button>
+    </nav>
+
     <section id="home" class="grid">
       <div class="card">
         <h2>⏱️ Kaç Gündür Dünyada?</h2>
@@ -282,10 +382,6 @@
           <li><span class="muted">Kilo</span> <strong id="weight">2.700 kg</strong></li>
           <li><span class="muted">Boy</span> <strong id="height">46 cm</strong></li>
         </ul>
-        <div class="btn-group">
-          <button class="primary" onclick="goPage('about')">📖 Hakkında</button>
-          <button class="ghost" onclick="goPage('games')">🎮 Mini Oyunlar</button>
-        </div>
       </div>
 
       <div class="card celebrate-box">
@@ -302,6 +398,32 @@
       </div>
     </section>
 
+    <section id="gallery" class="card" style="display:none">
+      <h2>📸 Lukas Arno Anı Galerisi</h2>
+      <p class="muted">Fotoğraf bağlantısı (veya GitHub'a yüklediğin dosya adını) girerek yeni anı ekleyebilirsin.</p>
+
+      <div class="form-box">
+        <input type="text" id="photoUrlInput" placeholder="Fotoğraf linki veya dosya adı (Örn: bebek.jpg)" />
+        <input type="text" id="photoCaptionInput" placeholder="Fotoğraf açıklaması (Örn: İlk gülümsememiz 💙)" />
+        <button class="primary" onclick="addPhoto()">➕ Anı Ekle</button>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <section id="guestbook" class="card" style="display:none">
+      <h2>✍️ Aile & Dostlar Ziyaretçi Defteri</h2>
+      <p class="muted">Lukas Arno büyüdüğünde okuması için ona güzel bir dilek bırak.</p>
+
+      <div class="form-box">
+        <input type="text" id="guestNameInput" placeholder="Adın ve Yakınlığın (Örn: Kuzenin Ares)" />
+        <textarea id="guestMsgInput" rows="3" placeholder="Lukas'a notun..."></textarea>
+        <button class="primary" onclick="addGuestNote()">💌 Notu Deftere Ekle</button>
+      </div>
+
+      <div id="guestbookList" class="guestbook-list"></div>
+    </section>
+
     <section id="about" class="card" style="display:none">
       <h2>📖 Lukas Arno'nun Hikayesi</h2>
       <p style="margin-bottom: 16px;">
@@ -309,7 +431,6 @@
         2.700 gram ağırlığında ve 46 cm boyunda doğan bu minik kahraman, geldiği ilk andan itibaren 
         ailesine tarifsiz bir neşe ve mutluluk getirdi.
       </p>
-      <button class="ghost" onclick="goPage('home')">⬅ Ana Sayfaya Dön</button>
     </section>
 
     <section id="games" class="card" style="display:none">
@@ -331,11 +452,8 @@
         <button class="primary tap-big-btn" id="tapBtn">👏 ALKIŞLA!</button>
         <p style="font-size:20px; font-weight:700;">Toplam Alkış: <span id="tapScoreText">0</span></p>
       </div>
-
-      <button class="ghost" onclick="goPage('home')">⬅ Ana Sayfaya Dön</button>
     </section>
   </div>
-
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const hour = new Date().getHours();
@@ -382,26 +500,123 @@
         sentences[Math.floor(Math.random() * sentences.length)];
 
       window.goPage = (p) => {
-        document.getElementById('home').style.display = p === 'home' ? 'grid' : 'none';
-        document.getElementById('about').style.display = p === 'about' ? 'block' : 'none';
-        document.getElementById('games').style.display = p === 'games' ? 'block' : 'none';
+        const pages = ['home', 'gallery', 'guestbook', 'games', 'about'];
+        pages.forEach(page => {
+          document.getElementById(page).style.display = (page === p) ? (page === 'home' ? 'grid' : 'block') : 'none';
+          const navBtn = document.getElementById('nav-' + page);
+          if (navBtn) navBtn.className = (page === p) ? 'primary' : 'ghost';
+        });
+      };
+
+      const defaultPhotos = [
+        {
+          url: 'https://unsplash.com',
+          caption: '👶 Dünyaya ilk merhaba! (Örnek Fotoğraf)'
+        },
+        {
+          url: 'https://unsplash.com',
+          caption: '🧸 Minik adımlar ve tatlı uykular (Örnek Fotoğraf)'
+        }
+      ];
+
+      let savedPhotos = JSON.parse(localStorage.getItem('lukas_photos')) || defaultPhotos;
+
+      function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        grid.innerHTML = '';
+        savedPhotos.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'photo-card';
+          card.innerHTML = `
+            <img src="${item.url}" alt="Lukas Arno" onerror="this.src='https://placehold.co'">
+            <div class="photo-caption">${item.caption}</div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+      renderGallery();
+
+      window.addPhoto = () => {
+        const urlInput = document.getElementById('photoUrlInput');
+        const capInput = document.getElementById('photoCaptionInput');
+        const url = urlInput.value.trim();
+        const caption = capInput.value.trim() || '💙 Lukas Arno Anısı';
+
+        if (!url) {
+          alert('Lütfen geçerli bir fotoğraf bağlantısı veya dosya adı gir!');
+          return;
+        }
+
+        savedPhotos.unshift({ url, caption });
+        localStorage.setItem('lukas_photos', JSON.stringify(savedPhotos));
+        renderGallery();
+        urlInput.value = '';
+        capInput.value = '';
+      };
+
+      const defaultNotes = [
+        {
+          author: 'Kuzenin Ares',
+          message: 'Hoş geldin Lukas Arno! Büyüdüğünde bu siteyi birlikte inceleyeceğiz 💙',
+          date: '12 Ocak 2026'
+        }
+      ];
+
+      let savedNotes = JSON.parse(localStorage.getItem('lukas_notes')) || defaultNotes;
+
+      function renderGuestbook() {
+        const list = document.getElementById('guestbookList');
+        list.innerHTML = '';
+        savedNotes.forEach(note => {
+          const item = document.createElement('div');
+          item.className = 'note-item';
+          item.innerHTML = `
+            <div class="note-header">
+              <span class="note-author">✍️ ${note.author}</span>
+              <span class="note-date">${note.date}</span>
+            </div>
+            <p>${note.message}</p>
+          `;
+          list.appendChild(item);
+        });
+      }
+      renderGuestbook();
+
+      window.addGuestNote = () => {
+        const nameInput = document.getElementById('guestNameInput');
+        const msgInput = document.getElementById('guestMsgInput');
+        const author = nameInput.value.trim();
+        const message = msgInput.value.trim();
+
+        if (!author || !message) {
+          alert('Adını ve mesajını boş bırakma!');
+          return;
+        }
+
+        const todayStr = new Date().toLocaleDateString('tr-TR', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        savedNotes.unshift({ author, message, date: todayStr });
+        localStorage.setItem('lukas_notes', JSON.stringify(savedNotes));
+        renderGuestbook();
+        nameInput.value = '';
+        msgInput.value = '';
       };
 
       window.showGame = (g) => {
         document.getElementById('carWrap').style.display = g === 'car' ? 'block' : 'none';
         document.getElementById('tapWrap').style.display = g === 'tap' ? 'block' : 'none';
-
         document.getElementById('tabCar').className = g === 'car' ? 'primary' : 'ghost';
         document.getElementById('tabTap').className = g === 'tap' ? 'primary' : 'ghost';
       };
 
       let currentTapScore = 0;
-      const tapBtn = document.getElementById('tapBtn');
-      const tapScoreText = document.getElementById('tapScoreText');
-
-      tapBtn.addEventListener('click', () => {
+      document.getElementById('tapBtn').addEventListener('click', () => {
         currentTapScore++;
-        tapScoreText.textContent = currentTapScore;
+        document.getElementById('tapScoreText').textContent = currentTapScore;
       });
 
       const canvas = document.getElementById('carGame');
