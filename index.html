@@ -3,149 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>👶 Hoş Geldin Bebek</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>👶 Hoş Geldin Lukas Arno</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://jsdelivr.net"></script>
   <style>
-    :root{
-      --bg:#f2f8ff;--card:#fff;--accent:#6bb7ff;--accent2:#9fd3ff;--text:#2f3a44;
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --accent: #38bdf8;
+      --accent2: #0284c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ghost-bg: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
     }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Poppins,system-ui;background:var(--bg);color:var(--text);transition:background .6s}
-    .wrap{max-width:960px;margin:auto;padding:24px}
-    header{text-align:center;padding:24px}
-    .badge{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:6px 12px;border-radius:999px}
-    h1{margin:12px 0;font-size:38px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    @media(max-width:800px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:20px}
-    button{border:none;border-radius:999px;padding:10px 16px;font-family:inherit;cursor:pointer}
-    .primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
-    .ghost{background:#eee}
-  
-    /* 🌙 Gece Modu */
-    body.dark{
-      --bg:#0b1220;
-      --card:#111827;
-      --accent:#60a5fa;
-      --accent2:#93c5fd;
-      --text:#f3f4f6;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
     }
-    body.dark p{color:#e5e7eb}
-    body.dark h1,body.dark h2,body.dark h3{color:#f9fafb}
-    body.dark .ghost{background:#1f2937;color:#f3f4f6}
-    body.dark .card{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
+    /* 🌙 Düzeltilmiş Gerçek Gece Modu */
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #7dd3fc;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ghost-bg: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .wrap { max-width: 900px; margin: auto; padding: 24px; }
+
+    header {
+      text-align: center;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 { margin: 8px 0 0; font-size: 40px; font-weight: 700; }
+    h2 { margin-top: 0; font-size: 20px; }
+    .muted { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.4s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.95); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+
+    .ghost {
+      background: var(--ghost-bg);
+      color: var(--text);
+    }
+
+    .game-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--bg);
+      border-radius: 16px;
+      margin-top: 16px;
+    }
+
+    canvas {
+      background: #1e293b;
+      border-radius: 16px;
+      max-width: 100%;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+      touch-action: manipulation;
+    }
+
+    #celebrateMsg {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--accent2);
+      min-height: 24px;
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <span class="badge">👶 Aramıza Hoş Geldin</span>
-  <h1 id="babyName"></h1>
-  <p id="dailySentence">Doğumunu sevgiyle kutluyoruz 💙</p>
-  <p style="font-size:13px;opacity:.7">🌙 Saat 20.00’dan sonra site otomatik olarak gece moduna geçer.</p>
-  <button class="ghost" onclick="toggleDark()">🌙 / ☀️ Gece Modu</button>
-</header>
+  <header>
+    <span class="badge">👶 Aramıza Hoş Geldin</span>
+    <h1 id="babyName"></h1>
+    <p id="dailySentence" style="font-size: 18px; margin: 4px 0;">Doğumunu sevgiyle kutluyoruz 💙</p>
+    <p class="muted">🌙 Saat 20.00’dan sonra site otomatik olarak gece moduna geçer.</p>
+    <button class="ghost" id="darkToggleBtn" style="margin-top: 8px;">🌙 / ☀️ Gece Modu</button>
+  </header>
 
-<section id="home" class="grid">
-  <div class="card">
-    <h2>⏱️ Kaç Gündür Dünyada?</h2>
-    <p id="daysAlive" style="font-size:28px;font-weight:600"></p>
-    <p style="opacity:.7">Lukas Arno bizimle 💙</p>
-  </div>
+  <section id="home" class="grid">
+    <div class="card">
+      <div>
+        <h2>⏱️ Kaç Gündür Dünyada?</h2>
+        <p id="daysAlive" style="font-size: 32px; font-weight: 700; margin: 12px 0; color: var(--accent2);"></p>
+      </div>
+      <p class="muted">Lukas Arno bizimle 💙</p>
+    </div>
 
-  <div class="card">
-    <h2>🎂 1 Yaş Hatırlatıcı</h2>
-    <p id="oneYearCountdown" style="font-size:22px;font-weight:600"></p>
-    <p style="opacity:.7">İlk yaş günü yaklaşıyor 🍼</p>
-  </div>
+    <div class="card">
+      <div>
+        <h2>🎂 1 Yaş Hatırlatıcı</h2>
+        <p id="oneYearCountdown" style="font-size: 24px; font-weight: 700; margin: 12px 0;"></p>
+      </div>
+      <p class="muted">İlk yaş günü yaklaşıyor 🍼</p>
+    </div>
 
-  <div class="card">
-    <h2>Doğum Bilgileri</h2>
-    <p><strong>Tarih:</strong> <span id="date"></span></p>
-    <p><strong>Saat:</strong> <span id="time"></span></p>
-    <p><strong>Kilo:</strong> <span id="weight"></span></p>
-    <p><strong>Boy:</strong> <span id="height"></span></p>
-    <button class="primary" onclick="goPage('about')">📄 Hakkında</button>
-    <button class="ghost" onclick="goPage('games')">🎮 Oyunlar</button>
-  </div>
+    <div class="card">
+      <div>
+        <h2>📋 Doğum Bilgileri</h2>
+        <p><strong>Tarih:</strong> <span id="date"></span></p>
+        <p><strong>Saat:</strong> <span id="time"></span></p>
+        <p><strong>Kilo:</strong> <span id="weight"></span></p>
+        <p><strong>Boy:</strong> <span id="height"></span></p>
+      </div>
+      <div class="btn-group">
+        <button class="primary" onclick="goPage('about')">📖 Hakkında</button>
+        <button class="ghost" onclick="goPage('games')">🎮 Mini Oyunlar</button>
+      </div>
+    </div>
 
-  <div class="card">
-    <h2>🎉 Kutlama</h2>
-    <button class="primary" onclick="celebrate()">Kutla</button>
-  </div>
-</section>
+    <div class="card" style="align-items: center; text-align: center; justify-content: center;">
+      <h2>🎉 Kutlama Zamanı</h2>
+      <p class="muted" style="margin-bottom: 16px;">Lukas Arno için konfetileri patlat!</p>
+      <button class="primary" id="celebrateBtn" style="font-size: 18px; padding: 14px 32px;">🎊 Kutla!</button>
+      <div id="celebrateMsg"></div>
+    </div>
+  </section>
 
-<section id="about" class="card" style="display:none">
-  <h2>📖 Lukas Arno Hakkında</h2>
-  <p>💙 Lukas Arno, 12 Ocak 2026 tarihinde saat 12:40’ta dünyaya geldi. 2.700 gram ağırlığında ve 46 cm boyunda doğan bu minik erkek bebek, ailesine büyük bir mutluluk getirdi.</p>
-  <button class="primary" onclick="goPage('home')">⬅ Ana Sayfa</button>
-</section>
+  <section id="about" class="card" style="display: none;">
+    <h2>📖 Lukas Arno Hakkında</h2>
+    <p style="font-size: 16px;">💙 Lukas Arno, 12 Ocak 2026 tarihinde saat 12:40’ta dünyaya geldi. 2.700 gram ağırlığında ve 46 cm boyunda doğan bu minik erkek bebek, ailesine büyük bir mutluluk getirdi.</p>
+    <div class="btn-group">
+      <button class="primary" onclick="goPage('home')">⬅ Ana Sayfaya Dön</button>
+    </div>
+  </section>
 
-<section id="games" class="card" style="display:none">
-  <h2>🎮 Mini Oyunlar</h2>
-  <div style="margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap">
-    <button class="primary" onclick="showGame('car')">🚗 Araba</button>
-    <button class="ghost" onclick="showGame('tap')">⚡ Tıkla</button>
-  </div>
+  <section id="games" class="card" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="margin: 0;">🎮 Mini Oyunlar</h2>
+      <button class="ghost" onclick="goPage('home')">⬅ Ana Sayfa</button>
+    </div>
 
-  <div id="carWrap" style="display:none">
-    <canvas id="carGame" width="300" height="200" style="background:#333;border-radius:12px"></canvas>
-    <p>Sağa / sola ok tuşlarıyla hareket et</p>
-  </div>
+    <div class="btn-group">
+      <button class="primary" id="tabCar" onclick="showGame('car')">🚗 Yıldız Topla (Araba)</button>
+      <button class="ghost" id="tabTap" onclick="showGame('tap')">🎈 Balon Patlat (Tıkla)</button>
+    </div>
 
-  <div id="tapWrap" style="display:none">
-    <h3>⚡ Tıklama Oyunu</h3>
-    <button class="primary" id="tapBtn">TIKLA!</button>
-    <p>Skor: <span id="tapScore">0</span></p>
-  </div>
+    <div id="carWrap" class="game-area">
+      <p style="margin-top: 0; font-weight: 600;">Toplanan Yıldız: <span id="carScore">0</span> ⭐</p>
+      <canvas id="carGame" width="320" height="240"></canvas>
+      <div class="btn-group" style="justify-content: center;">
+        <button class="ghost" id="moveLeftBtn">⬅ Sol</button>
+        <button class="ghost" id="moveRightBtn">Sağ ➡</button>
+      </div>
+      <p class="muted" style="margin-top: 8px;">Ok tuşlarını veya alttaki butonları kullanabilirsin</p>
+    </div>
 
-  <button class="primary" onclick="goPage('home')">⬅ Ana Sayfa</button>
-</section>
+    <div id="tapWrap" class="game-area" style="display: none;">
+      <h3 style="margin-top: 0;">🎈 Lukas İçin Tıkla!</h3>
+      <button class="primary" id="tapBtn" style="font-size: 22px; padding: 20px 40px; border-radius: 999px;">PATLAT! 🎈</button>
+      <p style="font-size: 24px; font-weight: 700; margin: 16px 0 0;">Skor: <span id="tapScoreDisplay">0</span></p>
+    </div>
+  </section>
 </div>
-
 <script>
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('DOMContentLoaded', () => {
   /* 🎨 GÜNÜN ARKA PLANI */
-  const bgColors = ['#f2f8ff','#fff7ed','#f0fdf4','#fdf2f8','#eef2ff'];
+  const bgColors = ['#f0f9ff', '#fff7ed', '#f0fdf4', '#fdf2f8', '#eef2ff'];
   const today = new Date().getDate();
-  document.body.style.background = bgColors[today % bgColors.length];
-    /* 🌙 OTOMATİK GECE MODU (20:00 sonrası) */
+  document.documentElement.style.setProperty('--bg', bgColors[today % bgColors.length]);
+
+  /* 🌙 OTOMATİK GECE MODU */
   const hour = new Date().getHours();
-  if(hour >= 20 || hour < 6){
+  if (hour >= 20 || hour < 6) {
     document.body.classList.add('dark');
   }
 
-  window.toggleDark=()=>{
+  document.getElementById('darkToggleBtn').addEventListener('click', () => {
     document.body.classList.toggle('dark');
+  });
+
+  /* 👶 BEBEK BİLGİLERİ */
+  const DATA = {
+    name: 'Lukas Arno',
+    birth: new Date('2026-01-12T12:40:00'),
+    dateText: '12 Ocak 2026',
+    timeText: '12:40',
+    weight: '2.700 kg',
+    height: '46 cm'
   };
-  const DATA={
-    name:'Lukas Arno',
-    birth:new Date('2026-01-12T12:40:00'),
-    dateText:'12 Ocak 2026',
-    timeText:'12:40',
-    weight:'2.700 kg',
-    height:'46 cm'
-  };
 
-  babyName.textContent=DATA.name;
-  date.textContent=DATA.dateText;
-  time.textContent=DATA.timeText;
-  weight.textContent=DATA.weight;
-  height.textContent=DATA.height;
+  document.getElementById('babyName').textContent = DATA.name;
+  document.getElementById('date').textContent = DATA.dateText;
+  document.getElementById('time').textContent = DATA.timeText;
+  document.getElementById('weight').textContent = DATA.weight;
+  document.getElementById('height').textContent = DATA.height;
 
-  function updateDays(){
-    const now=new Date();
-    const lived=Math.max(0,Math.floor((now-DATA.birth)/(1000*60*60*24)));
-    daysAlive.textContent=lived+' gündür';
+  function updateDays() {
+    const now = new Date();
+    const lived = Math.max(0, Math.floor((now - DATA.birth) / (1000 * 60 * 60 * 24)));
+    document.getElementById('daysAlive').textContent = lived + ' gündür';
 
-    const oneYear=new Date(DATA.birth);
-    oneYear.setFullYear(oneYear.getFullYear()+1);
-    const diff=Math.ceil((oneYear-now)/(1000*60*60*24));
-    oneYearCountdown.textContent = diff>0 ? diff+' gün sonra 1 yaşında 🎂' : '🎉 Bugün 1 yaşında!';
+    const oneYear = new Date(DATA.birth);
+    oneYear.setFullYear(oneYear.getFullYear() + 1);
+    const diff = Math.ceil((oneYear - now) / (1000 * 60 * 60 * 24));
+    document.getElementById('oneYearCountdown').textContent =
+      diff > 0 ? diff + ' gün sonra 1 yaşında 🎂' : '🎉 Bugün 1 yaşında!';
+    return lived;
   }
-  updateDays();
+  const livedDays = updateDays();
 
   /* 🧠 GÜNLÜK OTOMATİK MESAJ */
   const sentences = [
@@ -154,62 +281,112 @@ document.addEventListener('DOMContentLoaded',()=>{
     'Minik kalp X gündür bizimle ✨',
     'Bugün X günlük ve çok tatlı 😄'
   ];
-  const dayNum = daysAlive.textContent.replace(/[^0-9]/g,'');
-  const msg = sentences[Math.floor(Math.random()*sentences.length)].replace('X', dayNum);
-  dailySentence.textContent = msg;
+  const msg = sentences[Math.floor(Math.random() * sentences.length)].replace('X', livedDays);
+  document.getElementById('dailySentence').textContent = msg;
 
-  window.goPage=p=>{
-    home.style.display=p==='home'?'grid':'none';
-    about.style.display=p==='about'?'block':'none';
-    games.style.display=p==='games'?'block':'none';
+  /* 🧭 SAYFA GEÇİŞLERİ */
+  window.goPage = (p) => {
+    document.getElementById('home').style.display = p === 'home' ? 'grid' : 'none';
+    document.getElementById('about').style.display = p === 'about' ? 'block' : 'none';
+    document.getElementById('games').style.display = p === 'games' ? 'block' : 'none';
   };
 
-  window.showGame=g=>{
-    carWrap.style.display=g==='car'?'block':'none';
-    tapWrap.style.display=g==='tap'?'block':'none';
+  /* 🎮 OYUN SEKMELERİ */
+  window.showGame = (g) => {
+    const isCar = g === 'car';
+    document.getElementById('carWrap').style.display = isCar ? 'flex' : 'none';
+    document.getElementById('tapWrap').style.display = !isCar ? 'flex' : 'none';
+
+    document.getElementById('tabCar').className = isCar ? 'primary' : 'ghost';
+    document.getElementById('tabTap').className = !isCar ? 'primary' : 'ghost';
   };
 
-  /* TAP GAME */
-  let tapScore=0;
-  tapBtn.onclick=()=>{
-    tapScore++;
-    tapScore.textContent=tapScore;
-  };
+  /* ⚡ TIKLAMA OYUNU */
+  let currentTapScore = 0;
+  const tapBtn = document.getElementById('tapBtn');
+  const tapScoreDisplay = document.getElementById('tapScoreDisplay');
 
-  /* CAR GAME */
-  const ctx=carGame.getContext('2d');
-  let x=130;
-  document.addEventListener('keydown',e=>{
-    if(carWrap.style.display!=='block')return;
-    if(e.key==='ArrowLeft')x-=10;
-    if(e.key==='ArrowRight')x+=10;
-    x=Math.max(0,Math.min(260,x));
+  tapBtn.addEventListener('click', () => {
+    currentTapScore++;
+    tapScoreDisplay.textContent = currentTapScore;
+    if (currentTapScore % 10 === 0 && typeof confetti === 'function') {
+      confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
+    }
   });
-  (function draw(){
-    ctx.clearRect(0,0,300,200);
-    if(carWrap.style.display==='block'){
-      ctx.fillStyle='#6bb7ff';
-      ctx.fillRect(x,160,40,30);
-    }
-    requestAnimationFrame(draw);
-  })();
 
-  window.celebrate=()=>{
-    const colors=['#6bb7ff','#9fd3ff','#ffd54f','#ff8a80','#81c784'];
-    for(let i=0;i<80;i++){
-      const d=document.createElement('div');
-      d.style.position='fixed';
-      d.style.left=Math.random()*100+'vw';
-      d.style.top='-10px';
-      d.style.width='8px';
-      d.style.height='8px';
-      d.style.background=colors[Math.floor(Math.random()*colors.length)];
-      d.style.borderRadius='50%';
-      document.body.appendChild(d);
-      d.animate([{transform:'translateY(0)'},{transform:`translateY(${innerHeight}px)`}],{duration:2000});
-      setTimeout(()=>d.remove(),2500);
+  /* 🚗 ARABA OYUNU */
+  const canvas = document.getElementById('carGame');
+  const ctx = canvas.getContext('2d');
+  let carX = 135;
+  let starX = Math.random() * 280 + 10;
+  let starY = 0;
+  let starsCollected = 0;
+
+  function moveCar(dir) {
+    carX += dir * 25;
+    carX = Math.max(10, Math.min(260, carX));
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.getElementById('carWrap').style.display === 'none') return;
+    if (e.key === 'ArrowLeft') moveCar(-1);
+    if (e.key === 'ArrowRight') moveCar(1);
+  });
+
+  document.getElementById('moveLeftBtn').addEventListener('click', () => moveCar(-1));
+  document.getElementById('moveRightBtn').addEventListener('click', () => moveCar(1));
+
+  function drawGame() {
+    ctx.clearRect(0, 0, 320, 240);
+
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(158, 0, 4, 240);
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(starX, starY, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.roundRect(carX, 190, 50, 28, 8);
+    ctx.fill();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(carX + 12, 218, 6, 0, Math.PI * 2);
+    ctx.arc(carX + 38, 218, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (document.getElementById('games').style.display !== 'none' &&
+        document.getElementById('carWrap').style.display !== 'none') {
+      starY += 2.5;
+      if (starY > 185 && starY < 220 && starX > carX - 10 && starX < carX + 60) {
+        starsCollected++;
+        document.getElementById('carScore').textContent = starsCollected;
+        starY = 0;
+        starX = Math.random() * 280 + 10;
+      } else if (starY > 240) {
+        starY = 0;
+        starX = Math.random() * 280 + 10;
+      }
     }
-  };
+
+    requestAnimationFrame(drawGame);
+  }
+  drawGame();
+
+  /* 🎉 KUTLAMA BUTONU */
+  document.getElementById('celebrateBtn').addEventListener('click', () => {
+    document.getElementById('celebrateMsg').textContent = 'İyi ki doğdun minik Lukas Arno! 🎂💙';
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+  });
 });
 </script>
 </body>
